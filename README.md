@@ -121,6 +121,8 @@ python main.py --input example_tasks.xlsx --output results.xlsx --ollama-url htt
 ```
 autoSummary/
 ├── main.py              # 主程序文件
+├── auto_git_workflow.py # 自动化Git工作流程脚本
+├── README_GIT_WORKFLOW.md # Git工作流程脚本说明文档
 ├── requirements.txt     # 依赖配置文件
 ├── .env.example        # 环境变量示例文件
 ├── context_example.json # 上下文参考数据示例
@@ -139,6 +141,27 @@ autoSummary/
   - `generate_prompt()`：生成模型输入prompt
   - `process_tasks()`：批量处理任务
   - `save_results_to_excel()`：保存结果到Excel
+
+## 自动化Git工作流程
+
+项目包含一个自动化Git工作流程脚本 `auto_git_workflow.py`，用于简化以"t"开头的分支管理。
+
+### 功能特性
+
+1. 自动拉取所有远程分支信息
+2. 查找最新的"t"分支编号（t01-t99）
+3. 自动创建新的"t"分支（编号递增）
+4. 提交所有代码更改
+5. 推送分支到远程仓库
+6. 自动创建Pull Request到main或master分支
+
+### 使用方法
+
+```bash
+python auto_git_workflow.py "CN-123: 添加新功能"
+```
+
+更多详细信息请查看 [README_GIT_WORKFLOW.md](README_GIT_WORKFLOW.md) 文件。
 
 ## 许可证
 
